@@ -1,11 +1,14 @@
 import ImageOrVideo from "@/components/ui/ImageOrVideo";
 import TextAnimation from "@/components/ui/TextAnimation";
 import ScrollReveal from "@/components/ui/ScrollReveal";
+import Modal from "@/components/ui/Modal";
 import { cls } from "@/lib/utils";
+import { ArrowUpRight } from "lucide-react";
 
 type FeatureItem = {
   title: string;
   description: string;
+  modalDescription?: string;
 } & ({ imageSrc: string; videoSrc?: never } | { videoSrc: string; imageSrc?: never });
 
 interface FeaturesBentoGridProps {
@@ -91,17 +94,35 @@ const FeaturesBentoGrid = ({
 
         <ScrollReveal variant="slide-up" className="w-content-width mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
-            {features.map((feature, index) => (
-              <div key={feature.title} className={cls(colSpans[index], "flex flex-col gap-3 xl:gap-4 2xl:gap-5 p-3 xl:p-4 2xl:p-5 card rounded")}>
-                <div className="h-60 xl:h-72 2xl:h-80 rounded overflow-hidden secondary-button shadow shadow-foreground/10">
-                  <ImageOrVideo imageSrc={feature.imageSrc} videoSrc={feature.videoSrc} />
+            {features.map((feature, index) => {
+              const card = (
+                <div key={feature.title} className={cls(colSpans[index], "flex flex-col gap-3 xl:gap-4 2xl:gap-5 p-3 xl:p-4 2xl:p-5 card rounded", feature.modalDescription && "cursor-pointer")}>
+                  <div className="group relative h-60 xl:h-72 2xl:h-80 rounded overflow-hidden secondary-button shadow shadow-foreground/10">
+                    <div className="absolute z-100 top-3 right-3 xl:top-4 xl:right-4 2xl:top-5 2xl:right-5 flex items-center justify-center size-9 rounded-full secondary-button">
+                      <ArrowUpRight className="h-1/2 w-1/2" />
+                    </div>
+                    <div className="w-full h-full transition-transform duration-300 ease-out group-hover:scale-105">
+                      <ImageOrVideo imageSrc={feature.imageSrc} videoSrc={feature.videoSrc} />
+                    </div>
+                  </div>
+                  <div className="flex flex-col gap-1">
+                    <h3 className="text-3xl font-medium leading-tight">{feature.title}</h3>
+                    <p className="text-sm leading-tight">{feature.description}</p>
+                  </div>
                 </div>
-                <div className="flex flex-col gap-1">
-                  <h3 className="text-3xl font-medium leading-tight">{feature.title}</h3>
-                  <p className="text-sm leading-tight">{feature.description}</p>
-                </div>
-              </div>
-            ))}
+              );
+
+              if (feature.modalDescription) {
+                return (
+                  <Modal key={feature.title} trigger={card} title={feature.title}>
+                    <p className="text-sm leading-relaxed">{feature.modalDescription}</p>
+                    {feature.imageSrc && <img src={feature.imageSrc} alt={feature.title} className="w-full h-50 rounded object-cover mt-3 xl:mt-4 2xl:mt-5" />}
+                  </Modal>
+                );
+              }
+
+              return card;
+            })}
           </div>
         </ScrollReveal>
       </div>

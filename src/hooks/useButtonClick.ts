@@ -1,15 +1,15 @@
 import { useNavigate, useLocation } from "react-router-dom";
+import { useLenis } from "lenis/react";
 
 export const useButtonClick = (href?: string, onClick?: () => void) => {
   const navigate = useNavigate();
   const location = useLocation();
+  const lenis = useLenis();
 
   const scrollToElement = (sectionId: string, delay: number = 100) => {
     setTimeout(() => {
-      const element = document.getElementById(sectionId);
-      if (element) {
-        element.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
+      const target = sectionId.startsWith("#") ? sectionId : `#${sectionId}`;
+      lenis?.scrollTo(target, { offset: -100 });
     }, delay);
   };
 

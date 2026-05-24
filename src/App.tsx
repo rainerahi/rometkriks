@@ -79,7 +79,7 @@ export default function App() {
             description: "AI veebilehe ehitaja reklaamvideo koos asutajaga.",
           },
         ]}
-        secondaryButton={{ text: "Vaata kõiki projekte", href: "https://www.instagram.com/romet_kriks/" }}
+        secondaryButton={{ text: "Vaata kõiki projekte", href: "#gallery" }}
       />
 
       <TestimonialTrustCard
@@ -108,13 +108,33 @@ export default function App() {
       <div id="services" data-section="services">
         <FeaturesBentoGrid
           tag="Teenused"
-          title="Mida Ma Pakun"
+          title="Oskused"
           description="Täisteenuslikud loovlahendused, mis muudavad sinu brändi võimatuks ignoreerida — esimesest kaadrist viimase pikslini."
           features={[
-            { title: "2D Liikuv Graafika", description: "Ideaalne tootevideoteteks, tutvustusvideoteteks ja kaasaegseks turundussisuks puhta, dünaamilise animatsiooniga.", imageSrc: "/2dmotion.webp" },
-            { title: "Helidisain & Värvikorrektsioon", description: "Videote täiustamine kaasahaarava helidisaini ja professionaalse värvitöötlusega viimistletud tulemuse saavutamiseks.", imageSrc: "/sounddesign.webp" },
-            { title: "3D Animatsioon", description: "Kvaliteetsed 3D visuaalid Blenderis loodud tootetutvustusteks, efektseteks stseenideks ja visuaalseks jutustamiseks.", imageSrc: "/3danimation.webp" },
-            { title: "Režii & Filmitöö", description: "Loovjuhtimine, mis keskendub kontseptsiooni arendamisele, lugude jutustamisele ja visuaalsete ideede ellu toomisele filmi ja liikuva pildi kaudu.", imageSrc: "/filming.webp" },
+            {
+              title: "2D Motion Graphics",
+              description: "Ideaalne tootevideoteteks, tutvustusvideoteteks ja kaasaegseks turundussisuks puhta, dünaamilise animatsiooniga.",
+              imageSrc: "/2dmotion.webp",
+              modalDescription: "Olen tegelenud 2D animatsiooniga viimased 3 aastat, alustades lihtsatest CapCut edititest ning liikudes edasi professionaalse tasemeni After Effectsis, mis on minu peamine tööriist ja võib öelda, et ka minu \"teine kodu\". Selle aja jooksul olen arendanud tugeva oskuse luua mitmekesist 2D motion content'i — sealhulgas product showreels, short-form reklaame, UI animatsioone ja launch videosid erinevatele ettevõtetele. Kõige rohkem meeldib mulle just 2D animatsioonide loomine, eriti product launch ja turundusvideod, kus saan ühendada storytellingu, disaini ja liikumise üheks selgeks visuaalseks sõnumiks."
+            },
+            {
+              title: "Sound design, color grading",
+              description: "Videote täiustamine kaasahaarava helidisaini ja professionaalse värvitöötlusega viimistletud tulemuse saavutamiseks.",
+              imageSrc: "/sounddesign.webp",
+              modalDescription: "Color gradinguga olen tegelenud umbes 2 aastat ning õppinud seda peamiselt DaVinci Resolve'is. Minu jaoks on see pigem loov ja maitsepõhine protsess, kus olulist rolli mängib visuaalne tunnetus. Tänapäeval on palju erinevaid presete ja tööriistu, mis muudavad protsessi lihtsamaks, kuid lõpuks jääb tulemus alati loovate otsuste ja stiilitunnetuse peale. Sound design on olnud minu tööprotsessi osa algusest peale ning on ajaga loomulikult arenenud koos teiste oskustega."
+            },
+            {
+              title: "3D Animations",
+              description: "Kvaliteetsed 3D visuaalid Blenderis loodud tootetutvustusteks, efektseteks stseenideks ja visuaalseks jutustamiseks.",
+              imageSrc: "/3danimation.webp",
+              modalDescription: "Olen 3D animatsiooniga tegelenud umbes 1,5 aastat, peamiselt Blenderis. Alguses oli õppimine üsna keeruline, kuid vähem kui aastaga sain tugeva põhja ja arendasin end kiiresti edasi. Tehnilise poole pealt olen piisaval tasemel, kuid minu tugevus peitub pigem disaini ja kompositsiooni mõistmises, hea visuaalne tunnetus ja ideede ülesehitus on see, mis minu 3D tööd kõige rohkem edasi viib. Blenderi õppimine on olnud nii huvitav kui ka keeruline protsess, kuid just see on andnud mulle tugeva arusaama, kuidas luua kvaliteetseid ja visuaalselt mõjusaid 3D lahendusi."
+            },
+            {
+              title: "Directing & Filmmaking",
+              description: "Loovjuhtimine, mis keskendub kontseptsiooni arendamisele, lugude jutustamisele ja visuaalsete ideede ellu toomisele filmi ja liikuva pildi kaudu.",
+              imageSrc: "/filming.webp",
+              modalDescription: "Directing ja filmmaking on valdkond, millega olen kõige vähem tegelenud, kuid mis on mind alati huvitanud. Peamiselt olen disainer ja editor, kuid olen saanud ka praktilist kogemust kaameraga, sealhulgas Sony FX3-ga, kus olen filminud ja juhtinud mitmeid showreel tüüpi projekte. See on kindlasti minu kõige nõrgem, aga samas ka üks kõige huvitavamaid valdkondi, kus hea visiooni ja silmaga on võimalik väga palju saavutada — isegi ilma väga sügava tehnilise taustata."
+            },
           ]}
           ctaButton={{
             text: "Võta Ühendust",
@@ -125,20 +145,57 @@ export default function App() {
         />
       </div>
 
-      <GalleryBento
-        tag="Galerii"
-        title="Rohkem Töid"
-        description="Valik pilte hiljutistest projektidest — liikuv graafika, 3D renderid ja visuaalsed eksperimendid."
-        items={[
-          { imageSrc: "/gallery1.webp" },
-          { imageSrc: "/gallery2.webp" },
-          { imageSrc: "/gallery3.webp" },
-          { imageSrc: "/gallery4.webp" },
-          { imageSrc: "/gallery5.webp" },
-          { imageSrc: "/gallery6.webp" },
-          { imageSrc: "/gallery7.webp" },
-        ]}
-      />
+      <div id="gallery">
+        <GalleryBento
+          tag="Galerii"
+          title="Rohkem Töid"
+          description="Valik pilte hiljutistest projektidest — liikuv graafika, 3D renderid ja visuaalsed eksperimendid."
+          items={[
+            {
+              imageSrc: "/gallery1.webp",
+              title: "Bordiautomates short form",
+              modalDescription: "Instagrami AI-valdkonna creator BrodyAutomated jaoks loodud promovideo, mis tutvustab tema startupi ideed. Video eesmärk oli esitleda lahendust, mis teeb arvuti ühendamise OpenAI-ga mugavamaks ja turvalisemaks. Selleks otsustasime luua tugeva ja tähelepanu haarava hook'i, kus Mac Mini visatakse õhku ja see transformeerub UI sümboliks. Selle transformatsiooni jaoks kasutasin VFX-i nii Blenderis kui ka After Effectsis. Kogu video on üles ehitatud tugevale visuaalsele keelele, kombineerides After Effectsi kompositsiooni ja Blenderi 3D VFX ja animatsioone.",
+              link: "https://www.instagram.com/p/DW2LTDeEvsD/",
+            },
+            {
+              imageSrc: "/gallery2.webp",
+              title: "Bordiautomates short form",
+              modalDescription: "Instagrami AI-valdkonna creator BrodyAutomated jaoks loodud promovideo, mis tutvustab tema startupi ideed. Video eesmärk oli esitleda lahendust, mis teeb arvuti ühendamise OpenAI-ga mugavamaks ja turvalisemaks. Selleks otsustasime luua tugeva ja tähelepanu haarava hook'i, kus Mac Mini visatakse õhku ja see transformeerub UI sümboliks. Selle transformatsiooni jaoks kasutasin VFX-i nii Blenderis kui ka After Effectsis. Kogu video on üles ehitatud tugevale visuaalsele keelele, kombineerides After Effectsi kompositsiooni ja Blenderi 3D VFX ja animatsioone.",
+              link: "https://www.instagram.com/p/DW2LTDeEvsD/",
+            },
+            {
+              imageSrc: "/gallery3.webp",
+              title: "Webild product showcase reel",
+              modalDescription: "Webild product showcase video, mis näitab, kuidas platvorm tegelikult töötab. Selle video idee oli esitada toodet huvitavamal ja emotsionaalsemal viisil kui tavaline product showcase. Video keskmes on startupi founder koos oma väikese õega, et näidata, kui lihtne on Webildi abil ise veebileht luua — isegi laps saab sellega hakkama. Läbiv sõnum on see, et veebilehe loomine ei pea olema keeruline, vaid see on kõigile kättesaadav ja intuitiivne. Videos kasutasime ainult 3D animatsioone ning tugevat fookust UI disainile, et rõhutada kasutajakogemust ja lihtsust. Tulemus jäi väga tugev ja visuaalselt puhas showcase video.",
+              link: "https://www.instagram.com/p/DTdctzlAuTa/",
+            },
+            {
+              imageSrc: "/gallery4.webp",
+              title: "Webild product showcase reel",
+              modalDescription: "Webild product showcase video, mis näitab, kuidas platvorm tegelikult töötab. Selle video idee oli esitada toodet huvitavamal ja emotsionaalsemal viisil kui tavaline product showcase. Video keskmes on startupi founder koos oma väikese õega, et näidata, kui lihtne on Webildi abil ise veebileht luua — isegi laps saab sellega hakkama. Läbiv sõnum on see, et veebilehe loomine ei pea olema keeruline, vaid see on kõigile kättesaadav ja intuitiivne. Videos kasutasime ainult 3D animatsioone ning tugevat fookust UI disainile, et rõhutada kasutajakogemust ja lihtsust. Tulemus jäi väga tugev ja visuaalselt puhas showcase video.",
+              link: "https://www.instagram.com/p/DTdctzlAuTa/",
+            },
+            {
+              imageSrc: "/gallery5.webp",
+              title: "Basement-stiilis startupi tutvustusvideo",
+              modalDescription: "Basement-stiilis startupi tutvustusvideo, mis esitleb meie tiimi ja startupi ideed. Video toimub garaaži keskkonnas, luues underground ja autentse vibe'i, kus kaks startupi asutajat arutavad idee alustamist ning tutvustavad oma tiimi ja visiooni. Seejärel liigub video sujuvalt 3D sektsiooni, kus modelleerisin kogu ruumi Blenderis, et tugevdada visuaalset storytellingut ja keskkonna sügavust. Lisaks kasutasin After Effectsi, et lisada täiendavaid visuaalseid elemente ja viimistleda kogu montaaž. Video on olnud seni meie startupi kõige edukam projekt, kogudes üle 47 000 like'i ja üle 545 000 vaatamise.",
+              link: "https://www.instagram.com/p/DRX9trxgsmq/",
+            },
+            {
+              imageSrc: "/gallery6.webp",
+              title: "Dream like a kid marketing showreel",
+              modalDescription: "3D animatsioon, mis on loodud veebilehe ehitaja Webild turundamiseks. Video idee on näidata, kuidas varem jäid paljud unistused ja ideed teostamata, sest puudusid piisavad vahendid, võimalused ja ressursid nende elluviimiseks. Webild muudab seda, andes inimestele võimaluse oma ideed päriselt ellu viia. Selle sõnumi otsustasin esitada läbi 3D animatsiooni, mis on loodud Blenderis. Lisaks kasutasin kompositsiooniks ja viimistluseks 2D montaaži ja animatsiooni tööriistu. Lugu keskendub tegelasele, kes on loovas kriisis — tundub, et kõik tema ideed kaotavad väärtuse ja võimaluse teostumiseks. Tegelikult ei ole probleem ideede puudumises, vaid selles, et tal puuduvad vahendid nende elluviimiseks. Siinkohal tulebki appi Webild, mis aitab ideed reaalsuseks muuta.",
+              link: "https://www.instagram.com/reel/DUWEF5bj9Sm/",
+            },
+            {
+              imageSrc: "/gallery7.webp",
+              title: "Personal Brand reel for Lorenzo Noya",
+              modalDescription: "Personal brand reel Lorenzo Noya jaoks, mille eesmärk oli tugevdada tema isiklikku brändi ja tutvustada tema teekonda. Videos räägib Lorenzo oma teekonnast ärimaailmas — kuidas ta alustas ettevõtlusega ning kuidas temas tekkis soov luua oma startup. Samuti jagab ta lugu sellest, kuidas ta otsustas lahkuda heast ülikoolist, et täielikult järgida oma unistusi. Selle loo otsustasin esitada unikaalsel ja visuaalselt eristuva viisil. Kasutasin Blenderit, et luua täielikult 3D keskkond, kus kogu animatsioon toimub ühes ruumis. Video keskmes on moodboard seinal, mille ümber kogu narratiiv ja liikumine areneb. See lähenemine andis projektile tugeva visuaalse identiteedi ja eristuva stiili, mida pole tavapärastes personal brand videotes sageli nähtud. Tulemuseks oli väga silmapaistev ja visuaalselt unikaalne video, mis pälvis palju tähelepanu internetis.",
+              link: "https://www.instagram.com/p/DRPzBdDD7jL/",
+            },
+          ]}
+        />
+      </div>
 
       <FaqTabbedAccordion
         tag="KKK"

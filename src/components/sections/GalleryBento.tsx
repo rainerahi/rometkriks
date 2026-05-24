@@ -1,10 +1,15 @@
 import TextAnimation from "@/components/ui/TextAnimation";
 import ImageOrVideo from "@/components/ui/ImageOrVideo";
 import ScrollReveal from "@/components/ui/ScrollReveal";
+import Modal from "@/components/ui/Modal";
 import { cls } from "@/lib/utils";
+import { ArrowUpRight } from "lucide-react";
 
 type GalleryItem = {
   imageSrc: string;
+  title?: string;
+  modalDescription?: string;
+  link?: string;
 };
 
 interface GalleryBentoProps {
@@ -51,23 +56,51 @@ const GalleryBento = ({ tag, title, description, items }: GalleryBentoProps) => 
         </div>
 
         <div className="w-content-width mx-auto grid grid-cols-1 md:grid-cols-6 gap-3">
-          {items.map((item, index) => (
-            <ScrollReveal
-              key={index}
-              variant="slide-up"
-              delay={staggerDelays[index]}
-              className={cls("col-span-1 group", gridClasses[index])}
-            >
-              <div className="card p-px rounded overflow-hidden">
-                <div className="h-60 md:h-80 xl:h-100 overflow-hidden rounded">
-                  <ImageOrVideo
-                    imageSrc={item.imageSrc}
-                    className="rounded group-hover:scale-105 transition-transform duration-500"
-                  />
+          {items.map((item, index) => {
+            const card = (
+              <div className={cls("card p-px rounded overflow-hidden", item.modalDescription && "cursor-pointer")}>
+                <div className="relative h-60 md:h-80 xl:h-100 overflow-hidden rounded group">
+                  <div className="absolute z-100 top-3 right-3 xl:top-4 xl:right-4 2xl:top-5 2xl:right-5 flex items-center justify-center size-9 rounded-full secondary-button">
+                    <ArrowUpRight className="h-1/2 w-1/2" />
+                  </div>
+                  <div className="w-full h-full transition-transform duration-300 ease-out group-hover:scale-105">
+                    <ImageOrVideo imageSrc={item.imageSrc} className="rounded" />
+                  </div>
                 </div>
               </div>
-            </ScrollReveal>
-          ))}
+            );
+
+            const content = (
+              <ScrollReveal
+                key={index}
+                variant="slide-up"
+                delay={staggerDelays[index]}
+                className={cls("col-span-1", gridClasses[index])}
+              >
+                {item.modalDescription && item.title ? (
+                  <Modal trigger={card} title={item.title}>
+                    <p className="text-sm leading-relaxed mb-3 xl:mb-4 2xl:mb-5">{item.modalDescription}</p>
+                    <img src={item.imageSrc} alt={item.title} className="w-full h-50 rounded object-cover mb-3 xl:mb-4 2xl:mb-5" />
+                    {item.link && (
+                      <a
+                        href={item.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center justify-center gap-2 h-9 px-4 text-sm rounded primary-button text-primary-cta-text cursor-pointer"
+                      >
+                        <span>Vaata projekti</span>
+                        <ArrowUpRight className="size-4" />
+                      </a>
+                    )}
+                  </Modal>
+                ) : (
+                  card
+                )}
+              </ScrollReveal>
+            );
+
+            return content;
+          })}
         </div>
       </div>
     </section>
